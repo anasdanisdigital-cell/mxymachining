@@ -1,0 +1,25 @@
+<svg width="180" height="50" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- TODO: Replace with actual MXY Machining logo -->
+
+  <!-- Logo Icon - Gear/Cog representing machining -->
+  <g id="icon">
+    <circle cx="25" cy="25" r="12" fill="#1e40af" stroke="#0ea5e9" stroke-width="2"/>
+    <path d="M25 15 L27 18 L30 17 L29 20 L32 22 L29 24 L30 27 L27 26 L25 29 L23 26 L20 27 L21 24 L18 22 L21 20 L20 17 L23 18 Z" fill="#fff"/>
+    <circle cx="25" cy="25" r="4" fill="#f97316"/>
+  </g>
+
+  <!-- MXY Text -->
+  <g id="mxy-text">
+    <text x="45" y="30" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#1e40af">MXY</text>
+  </g>
+
+  <!-- Machining Text -->
+  <g id="machining-text">
+    <text x="95" y="30" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#6b7280">Machining</text>
+  </g>
+
+  <!-- Precision Tagline -->
+  <g id="tagline">
+    <text x="45" y="42" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="500" fill="#9ca3af" letter-spacing="1">PRECISION MANUFACTURING</text>
+  </g>
+</svg>
