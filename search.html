@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search for premium sports products at SportZone.">
+  <meta name="keywords" content="search, products, sports, athletic wear, gear">
+  <title>Search - SportZone | Premium Sportswear & Athletic Gear</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    /* Search Page Styles */
+    .search-section {
+      padding-top: 120px;
+      min-height: 100vh;
+    }
+
+    .search-bar-container {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      padding: 40px 20px;
+      margin-bottom: 40px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(30, 64, 175, 0.2);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+
+    .search-btn {
+      padding: 15px 30px;
+      background: var(--color-secondary);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .search-btn:hover {
+      background: var(--color-secondary-dark);
+      transform: translateY(-2px);
+    }
+
+    .search-info {
+      text-align: center;
+      color: white;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .filters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .filters-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .sort-controls {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .sort-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .sort-option select,
+    .sort-option input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sort-option input[type="text"]:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+
+    .results-container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .filter-sidebar {
+      position: sticky;
+      top: 100px;
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 25px;
+      height: fit-content;
+    }
+
+    .filter-group {
+      margin-bottom: 30px;
+    }
+
+    .filter-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--color-text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'Bebas Neue', cursive;
+    }
+
+    .filter-item {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .filter-item input[type="checkbox"] {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .filter-item label {
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-image {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      background: #f0f0f0;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+
+    .product-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      gap: 10px;
+    }
+
+    .product-card:hover .product-overlay {
+      opacity: 1;
+    }
+
+    .btn-view {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .btn-view:hover {
+      background: var(--color-primary-dark);
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .product-badge.new {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .product-badge.sale {
+      background: var(--color-secondary);
+      color: white;
+    }
+
+    .product-info {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--color-text-primary);
+      line-height: 1.3;
+      min-height: 35px;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .product-rating {
+      font-size: 12px;
+      color: #fbbf24;
+      margin-bottom: 12px;
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      padding: 10px;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      margin-top: auto;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      grid-column: 1 / -1;
+    }
+
+    .no-results i {
+      font-size: 64px;
+      color: var(--color-text-light);
+      margin-bottom: 20px;
+    }
+
+    .no-results h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: var(--color-text-primary);
+    }
+
+    .no-results p {
+      color: var(--color-text-secondary);
+      margin-bottom: 25px;
+    }
+
+    .results-count {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-tag {
+      background: var(--color-primary);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-tag button {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .pagination-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+      margin-bottom: 30px;
+    }
+
+    .pagination {
+      display: flex;
+      gap: 5px;
+    }
+
+    .pagination a,
+    .pagination span {
+      padding: 8px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: var(--color-text-primary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .pagination a:hover {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+
+    .pagination .active {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+
+    @media (max-width: 768px) {
+      .results-container {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-sidebar {
+        position: static;
+        margin-bottom: 30px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+      }
+
+      .search-bar {
+        flex-direction: column;
+      }
+
+      .filters-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .sort-controls {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .sort-option {
+        width: 100%;
+      }
+
+      .sort-option select,
+      .sort-option input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="header fixed-top" id="mainHeader">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-text">SPORT<span class="brand-highlight">ZONE</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <div class="header-actions">
+            <a href="search.html" class="header-icon" title="Search">
+              <i class="fas fa-search"></i>
+            </a>
+            <a href="cart.html" class="header-icon cart-icon" title="Cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-badge">0</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="container">
+      <!-- Search Bar -->
+      <div class="search-bar-container" data-aos="fade-up">
+        <div class="search-bar">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search for sports products...">
+          <button class="search-btn" onclick="performSearch()">
+            <i class="fas fa-search"></i> Search
+          </button>
+        </div>
+        <div class="search-info">
+          <small>Try searching for "running shoes", "jerseys", or "equipment"</small>
+        </div>
+      </div>
+
+      <!-- Results Count and Active Filters -->
+      <div class="results-count" data-aos="fade-up">
+        Found <span id="resultCount">0</span> products for "<span id="searchQuery"></span>"
+      </div>
+
+      <div class="active-filters" id="activeFilters" data-aos="fade-up"></div>
+
+      <!-- Results Container -->
+      <div class="results-container" data-aos="fade-up">
+        <!-- Filter Sidebar -->
+        <div class="filter-sidebar">
+          <h4 class="filter-title">
+            <i class="fas fa-filter"></i> Filters
+          </h4>
+
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <h5 class="filter-title">Category</h5>
+            <div class="filter-item">
+              <input type="checkbox" id="cat-footwear" class="search-filter" value="footwear" onchange="filterResults()">
+              <label for="cat-footwear">Footwear</label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="cat-apparel" class="search-filter" value="apparel" onchange="filterResults()">
+              <label for="cat-apparel">Apparel</label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="cat-equipment" class="search-filter" value="equipment" onchange="filterResults()">
+              <label for="cat-equipment">Equipment</label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="cat-accessories" class="search-filter" value="accessories" onchange="filterResults()">
+              <label for="cat-accessories">Accessories</label>
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-group">
+            <h5 class="filter-title">Price Range</h5>
+            <div class="filter-item">
+              <input type="checkbox" id="price-0-50" class="search-filter" value="0-50" onchange="filterResults()">
+              <label for="price-0-50">$0 - $50</label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="price-50-100" class="search-filter" value="50-100" onchange="filterResults()">
+              <label for="price-50-100">$50 - $100</label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="price-100-200" class="search-filter" value="100-200" onchange="filterResults()">
+              <label for="price-100-200">$100 - $200</label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="price-200" class="search-filter" value="200+" onchange="filterResults()">
+              <label for="price-200">$200+</label>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-group">
+            <h5 class="filter-title">Rating</h5>
+            <div class="filter-item">
+              <input type="checkbox" id="rating-5" class="search-filter" value="5" onchange="filterResults()">
+              <label for="rating-5">
+                <i class="fas fa-star"></i>
+                5 Stars
+              </label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="rating-4" class="search-filter" value="4" onchange="filterResults()">
+              <label for="rating-4">
+                <i class="fas fa-star"></i>
+                4+ Stars
+              </label>
+            </div>
+            <div class="filter-item">
+              <input type="checkbox" id="rating-3" class="search-filter" value="3" onchange="filterResults()">
+              <label for="rating-3">
+                <i class="fas fa-star"></i>
+                3+ Stars
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary w-100 mt-4" onclick="clearFilters()">
+            <i class="fas fa-redo"></i> Clear Filters
+          </button>
+        </div>
+
+        <!-- Results Grid -->
+        <div>
+          <!-- Sort Options -->
+          <div class="filters-header">
+            <div class="sort-controls">
+              <select id="sortBy" onchange="filterResults()">
+                <option value="">Sort By</option>
+                <option value="newest">Newest</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="product-grid" id="searchResults">
+            <!-- Results will be populated here -->
+          </div>
+
+          <!-- No Results -->
+          <div id="noResults" style="display: none;">
+            <div class="no-results">
+              <i class="fas fa-search"></i>
+              <h3>No Results Found</h3>
+              <p>Try adjusting your search terms or filters</p>
+              <button class="btn btn-primary" onclick="clearSearch()">
+                Clear Search
+              </button>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-wrapper" id="paginationWrapper"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h3 class="footer-brand">SPORT<span>ZONE</span></h3>
+          <p class="footer-description">Your ultimate destination for premium sportswear and athletic gear. We're committed to helping you achieve your fitness goals.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-title">Customer Service</h4>
+          <ul class="footer-links">
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Track Order</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> 123 Sports Avenue, New York, NY 10001</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> info@sportzone.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 SportZone. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Go to Top Button -->
+  <button class="go-to-top" id="goToTop" title="Go to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+
+  <!-- Search Script -->
+  <script>
+    // Sample product database for search
+    const productDatabase = [
+      { id: 1, name: 'Pro Runner X', category: 'Footwear', price: 129.99, rating: 4.5, badge: 'new', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80', keywords: ['running', 'shoes', 'runner', 'footwear'] },
+      { id: 2, name: 'Elite Performance Jersey', category: 'Apparel', price: 59.99, rating: 5.0, badge: 'sale', image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=400&q=80', keywords: ['jersey', 'apparel', 'shirt', 'performance'] },
+      { id: 3, name: 'Premium Yoga Mat', category: 'Equipment', price: 49.99, rating: 4.0, badge: '', image: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&q=80', keywords: ['yoga', 'mat', 'equipment', 'fitness'] },
+      { id: 4, name: 'Smart Fitness Tracker', category: 'Equipment', price: 199.99, rating: 5.0, badge: 'trending', image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80', keywords: ['tracker', 'fitness', 'smart', 'equipment'] },
+      { id: 5, name: 'Athletic Duffel Bag', category: 'Accessories', price: 89.99, rating: 4.7, badge: '', image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=400&q=80', keywords: ['bag', 'duffel', 'athletic', 'accessories'] },
+      { id: 6, name: 'Resistance Bands Set', category: 'Equipment', price: 29.99, rating: 4.8, badge: '', image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80', keywords: ['bands', 'resistance', 'equipment', 'fitness'] },
+      { id: 7, name: 'Running Shorts Pro', category: 'Apparel', price: 39.99, rating: 4.3, badge: 'new', image: 'https://images.unsplash.com/photo-1548690596-f1dfe1f75c79?w=400&q=80', keywords: ['shorts', 'running', 'apparel', 'gear'] },
+      { id: 8, name: 'Water Bottle Ultra', category: 'Accessories', price: 24.99, rating: 4.6, badge: '', image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&q=80', keywords: ['bottle', 'water', 'accessories', 'hydration'] },
+      { id: 9, name: 'Compression Shirt', category: 'Apparel', price: 44.99, rating: 4.5, badge: 'sale', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80', keywords: ['compression', 'shirt', 'apparel', 'fitness'] },
+      { id: 10, name: 'Sports Socks Pack', category: 'Accessories', price: 34.99, rating: 4.4, badge: '', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80', keywords: ['socks', 'sports', 'accessories', 'pack'] },
+    ];
+
+    let currentPage = 1;
+    const itemsPerPage = 12;
+    let searchResults = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init();
+      setupEventListeners();
+      const params = new URLSearchParams(window.location.search);
+      const query = params.get('q');
+      if (query) {
+        document.getElementById('searchInput').value = query;
+        performSearch();
+      }
+    });
+
+    function setupEventListeners() {
+      document.getElementById('searchInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') performSearch();
+      });
+
+      document.getElementById('goToTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('scroll', () => {
+        document.getElementById('goToTop').style.display = window.scrollY > 300 ? 'block' : 'none';
+      });
+
+      updateCartBadge();
+    }
+
+    function performSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+
+      if (!query.trim()) {
+        alert('Please enter a search term');
+        return;
+      }
+
+      document.getElementById('searchQuery').textContent = query;
+      window.history.replaceState({}, '', `?q=${encodeURIComponent(query)}`);
+
+      searchResults = productDatabase.filter(product => {
+        const matchName = product.name.toLowerCase().includes(query);
+        const matchCategory = product.category.toLowerCase().includes(query);
+        const matchKeywords = product.keywords.some(kw => kw.includes(query));
+        return matchName || matchCategory || matchKeywords;
+      });
+
+      currentPage = 1;
+      filterResults();
+    }
+
+    function filterResults() {
+      const selectedCategories = Array.from(document.querySelectorAll('.search-filter[value*="-"]:not([value*="price"]):not([value*="rating"]):checked')).map(el => el.value);
+      const selectedPrices = Array.from(document.querySelectorAll('.search-filter[value*="price"], .search-filter[value*="+"]')).filter(el => el.value.includes('-') || el.value.includes('+')).filter(el => el.checked).map(el => el.value);
+      const selectedRatings = Array.from(document.querySelectorAll('.search-filter[id*="rating"]:checked')).map(el => parseFloat(el.value));
+      const sortBy = document.getElementById('sortBy').value;
+
+      let filtered = searchResults.filter(product => {
+        const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(product.category.toLowerCase());
+
+        let priceMatch = selectedPrices.length === 0;
+        if (selectedPrices.length > 0) {
+          priceMatch = selectedPrices.some(range => {
+            if (range === '0-50') return product.price >= 0 && product.price <= 50;
+            if (range === '50-100') return product.price > 50 && product.price <= 100;
+            if (range === '100-200') return product.price > 100 && product.price <= 200;
+            if (range === '200+') return product.price > 200;
+            return false;
+          });
+        }
+
+        const ratingMatch = selectedRatings.length === 0 || selectedRatings.some(rating => product.rating >= rating);
+        return categoryMatch && priceMatch && ratingMatch;
+      });
+
+      // Sort
+      if (sortBy === 'price-low') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === 'price-high') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortBy === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sortBy === 'newest') {
+        filtered.reverse();
+      }
+
+      displayResults(filtered);
+    }
+
+    function displayResults(results) {
+      const startIdx = (currentPage - 1) * itemsPerPage;
+      const endIdx = startIdx + itemsPerPage;
+      const resultsToShow = results.slice(startIdx, endIdx);
+
+      document.getElementById('resultCount').textContent = results.length;
+
+      if (results.length === 0) {
+        document.getElementById('searchResults').innerHTML = '';
+        document.getElementById('noResults').style.display = 'block';
+        document.getElementById('paginationWrapper').innerHTML = '';
+        return;
+      }
+
+      document.getElementById('noResults').style.display = 'none';
+
+      const html = resultsToShow.map(product => `
+        <div class="product-card">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-overlay">
+              <a href="product-detail.html?id=${product.id}" class="btn-view">View Details</a>
+            </div>
+            ${product.badge ? `<span class="product-badge ${product.badge.toLowerCase()}">${product.badge}</span>` : ''}
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">${product.name}</h3>
+            <div class="product-price">$${product.price.toFixed(2)}</div>
+            <div class="product-rating">
+              ${Array(Math.floor(product.rating)).fill('<i class="fas fa-star"></i>').join('')}
+              ${product.rating % 1 !== 0 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+              <span>(${product.rating})</span>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart(${product.id}, '${product.name}', ${product.price})">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('searchResults').innerHTML = html;
+
+      // Pagination
+      const totalPages = Math.ceil(results.length / itemsPerPage);
+      if (totalPages > 1) {
+        let paginationHtml = '<div class="pagination">';
+
+        if (currentPage > 1) {
+          paginationHtml += `<a onclick="goToSearchPage(${currentPage - 1})"><i class="fas fa-chevron-left"></i></a>`;
+        }
+
+        for (let i = 1; i <= totalPages; i++) {
+          if (i === currentPage) {
+            paginationHtml += `<span class="active">${i}</span>`;
+          } else {
+            paginationHtml += `<a onclick="goToSearchPage(${i})">${i}</a>`;
+          }
+        }
+
+        if (currentPage < totalPages) {
+          paginationHtml += `<a onclick="goToSearchPage(${currentPage + 1})"><i class="fas fa-chevron-right"></i></a>`;
+        }
+
+        paginationHtml += '</div>';
+        document.getElementById('paginationWrapper').innerHTML = paginationHtml;
+      } else {
+        document.getElementById('paginationWrapper').innerHTML = '';
+      }
+    }
+
+    function goToSearchPage(pageNum) {
+      currentPage = pageNum;
+      filterResults();
+      window.scrollTo({ top: document.querySelector('.results-container').offsetTop - 200, behavior: 'smooth' });
+    }
+
+    function clearFilters() {
+      document.querySelectorAll('.search-filter').forEach(el => {
+        el.checked = false;
+      });
+      document.getElementById('sortBy').value = '';
+      filterResults();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResults').innerHTML = '';
+      document.getElementById('noResults').style.display = 'none';
+      document.getElementById('paginationWrapper').innerHTML = '';
+    }
+
+    function addToCart(productId, productName, price) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingItem = cart.find(item => item.id === productId);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ id: productId, name: productName, price: price, quantity: 1 });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartBadge();
+      alert(`${productName} added to cart!`);
+    }
+
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.querySelector('.cart-badge').textContent = total;
+    }
+  </script>
+</body>
+</html>

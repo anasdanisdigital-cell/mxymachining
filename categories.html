@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse our extensive sportswear categories. Find the perfect gear for every sport.">
+  <title>Categories - SportZone</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="header fixed-top" id="mainHeader">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-text">SPORT<span class="brand-highlight">ZONE</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <div class="header-actions">
+            <a href="search.html" class="header-icon" title="Search">
+              <i class="fas fa-search"></i>
+            </a>
+            <a href="cart.html" class="header-icon cart-icon" title="Cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-badge">0</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container">
+      <h1 class="page-title" data-aos="fade-up">Product Categories</h1>
+      <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="100">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Categories</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Categories Grid Section -->
+  <section class="categories-grid-section py-5">
+    <div class="container">
+      <!-- Filter Bar -->
+      <div class="filter-bar mb-4" data-aos="fade-up">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <h5 class="mb-0">Showing 12 categories</h5>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex justify-content-md-end gap-2">
+              <select class="form-select" id="sortCategories" style="max-width: 200px;">
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="popular">Most Popular</option>
+              </select>
+              <button class="btn btn-outline-primary" id="gridViewBtn">
+                <i class="fas fa-th"></i>
+              </button>
+              <button class="btn btn-outline-primary active" id="listViewBtn">
+                <i class="fas fa-list"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Grid -->
+      <div class="row g-4" id="categoriesContainer">
+        <!-- Category 1 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="Running Shoes">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Running Shoes</h3>
+                  <p class="category-count">156 Products</p>
+                  <a href="products.html?category=running-shoes" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&q=80" alt="Training Apparel">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Training Apparel</h3>
+                  <p class="category-count">243 Products</p>
+                  <a href="products.html?category=training-apparel" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80" alt="Fitness Equipment">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Fitness Equipment</h3>
+                  <p class="category-count">89 Products</p>
+                  <a href="products.html?category=fitness-equipment" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=800&q=80" alt="Yoga & Pilates">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Yoga & Pilates</h3>
+                  <p class="category-count">67 Products</p>
+                  <a href="products.html?category=yoga-pilates" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 5 -->
+        <div class="col-lg-4 col-md-6" data-aos-delay="100" data-aos="fade-up">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80" alt="Cycling Gear">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Cycling Gear</h3>
+                  <p class="category-count">124 Products</p>
+                  <a href="products.html?category=cycling-gear" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 6 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=800&q=80" alt="Basketball">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Basketball</h3>
+                  <p class="category-count">98 Products</p>
+                  <a href="products.html?category=basketball" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 7 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=800&q=80" alt="Sports Bags">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Sports Bags</h3>
+                  <p class="category-count">45 Products</p>
+                  <a href="products.html?category=sports-bags" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 8 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Outdoor Sports">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Outdoor Sports</h3>
+                  <p class="category-count">112 Products</p>
+                  <a href="products.html?category=outdoor-sports" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 9 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Swimming">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Swimming</h3>
+                  <p class="category-count">78 Products</p>
+                  <a href="products.html?category=swimming" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 10 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80" alt="Recovery & Wellness">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Recovery & Wellness</h3>
+                  <p class="category-count">56 Products</p>
+                  <a href="products.html?category=recovery" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 11 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=800&q=80" alt="Accessories">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Accessories</h3>
+                  <p class="category-count">187 Products</p>
+                  <a href="products.html?category=accessories" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 12 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="category-card-large">
+            <div class="category-image-large">
+              <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=800&q=80" alt="Tech & Gadgets">
+              <div class="category-overlay-large">
+                <div class="category-info">
+                  <h3 class="category-title">Tech & Gadgets</h3>
+                  <p class="category-count">92 Products</p>
+                  <a href="products.html?category=tech-gadgets" class="btn btn-light mt-3">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h3 class="footer-brand">SPORT<span>ZONE</span></h3>
+          <p class="footer-description">Your ultimate destination for premium sportswear and athletic gear.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-title">Customer Service</h4>
+          <ul class="footer-links">
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Track Order</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> 123 Sports Avenue, New York, NY 10001</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> info@sportzone.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 SportZone. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Go to Top Button -->
+  <button class="go-to-top" id="goToTop" title="Go to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
